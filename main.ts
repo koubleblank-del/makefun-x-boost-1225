@@ -12,7 +12,7 @@ if (!Array.isArray(parsed.posts) || parsed.posts.length === 0 || parsed.posts.le
 }
 const unique = new Set<string>();
 for (const link of parsed.posts) {
-  if (typeof link !== "string" || !link.startsWith("https://x.com/BlankKouble/status/")) {
+  if (typeof link !== "string" || !/^https:\/\/x\.com\/BlankKouble\/status\/\d+$/.test(link)) {
     throw new Error(`unexpected post link: ${String(link)}`);
   }
   if (unique.has(link)) throw new Error(`repeated post link: ${link}`);
